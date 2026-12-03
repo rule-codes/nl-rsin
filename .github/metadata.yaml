@@ -1,0 +1,10 @@
+# .github/metadata.yaml
+description: "Swift implementation of the Dutch fiscal number of legal entities (Rechtspersonen en Samenwerkingsverbanden Informatienummer, RSIN)."
+topics:
+  - standards
+  - netherlands
+  - rsin
+homepage: "https://rule.codes"
+readme:
+  family: E
+layer: standards
