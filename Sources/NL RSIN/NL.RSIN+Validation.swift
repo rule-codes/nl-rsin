@@ -1,5 +1,3 @@
-internal import Check_Digit
-
 extension NL.RSIN {
     public init(_ text: some StringProtocol) throws(NL.RSIN.Error) {
         let bytes = Array(text.utf8)
@@ -10,7 +8,7 @@ extension NL.RSIN {
             throw .invalidLength(bytes.count)
         }
         let digits = bytes.map { $0 - UInt8(ascii: "0") }
-        guard digits.contains(where: { $0 != 0 }), CheckDigit.Eleven.isSatisfied(by: digits) else {
+        guard digits.contains(where: { $0 != 0 }), NL.RSIN.Eleven.isSatisfied(by: digits) else {
             throw .invalidChecksum
         }
         self.value = String(text)
