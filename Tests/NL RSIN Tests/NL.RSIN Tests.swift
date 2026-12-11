@@ -46,4 +46,35 @@ extension `NL.RSIN Tests`.Test.`Edge Case` {
             try NL.RSIN("000000000")
         }
     }
+
+    @Test
+    func `text is never cleaned up`() throws {
+        #expect(throws: NL.RSIN.Error.invalidCharacter) {
+            try NL.RSIN("1112.22.333")
+        }
+        #expect(throws: NL.RSIN.Error.invalidCharacter) {
+            try NL.RSIN("NL111222333")
+        }
+        #expect(throws: NL.RSIN.Error.invalidLength(8)) {
+            try NL.RSIN("10000021")
+        }
+        #expect(try NL.RSIN("010000021").value == "010000021")
+    }
+
+    @Test
+    func `non-ASCII digits are refused`() {
+        #expect(throws: NL.RSIN.Error.invalidCharacter) {
+            try NL.RSIN("11122233١")
+        }
+    }
+
+    @Test
+    func `characters are checked before length`() {
+        #expect(throws: NL.RSIN.Error.invalidCharacter) {
+            try NL.RSIN("1112 22333")
+        }
+        #expect(throws: NL.RSIN.Error.invalidCharacter) {
+            try NL.RSIN("1.2")
+        }
+    }
 }
