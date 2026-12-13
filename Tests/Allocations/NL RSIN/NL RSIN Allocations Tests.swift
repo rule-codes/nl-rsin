@@ -6,7 +6,11 @@
     extension Allocations {
         @Test
         func `NL.RSIN.init(_:)`() {
-            Self.record("NL.RSIN.init(_:)", expected: 0) { Benchmark.consume(try? NL.RSIN("111222333")) }
+            Self.record("NL.RSIN.init(_:)", expected: 0) {
+                do throws(NL.RSIN.Error) {
+                    Benchmark.consume(try NL.RSIN("111222333"))
+                } catch {}
+            }
         }
 
         @Test
