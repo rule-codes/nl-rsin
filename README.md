@@ -4,6 +4,13 @@ Use this package when you take the fiscal number of a Dutch legal entity (Rechts
 
 Class: standard.
 
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+
+## Install
+
+- `.package(url: "https://github.com/rule-codes/nl-rsin", branch: "main")`
+- `.product(name: "NL RSIN", package: "nl-rsin")`
+
 ## Products
 
 - `NL RSIN` (library)
