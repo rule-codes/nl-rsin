@@ -23,6 +23,13 @@ extension `NL.RSIN Tests`.Test.Unit {
             try NL.RSIN("123456789")
         }
     }
+
+    @Test(arguments: ["111222333", "010000021"])
+    func `the description is the number itself, which reads back`(text: String) throws {
+        let value = try NL.RSIN(text)
+        #expect(String(describing: value) == text)
+        #expect(try NL.RSIN(String(describing: value)) == value)
+    }
 }
 
 extension `NL.RSIN Tests`.Test.`Edge Case` {
