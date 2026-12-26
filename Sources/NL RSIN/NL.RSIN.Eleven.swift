@@ -1,5 +1,5 @@
 extension NL.RSIN {
-    @frozen public enum Eleven {}
+    public enum Eleven {}
 }
 
 extension NL.RSIN.Eleven {
