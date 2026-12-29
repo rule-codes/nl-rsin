@@ -1,10 +1,12 @@
 # nl-rsin
 
+An independent implementation of NL RSIN. Not affiliated with, endorsed by or certified by the Dutch government.
+
 Use this package when you take the fiscal number of a Dutch legal entity (Rechtspersonen en Samenwerkingsverbanden Informatienummer, RSIN) as text and need to know it is well-formed before you store or send it.
 
 Class: standard.
 
-Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €1,000 a year.
+Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence), from €2,000 a year.
 
 ## Install
 
