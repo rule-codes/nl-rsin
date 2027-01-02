@@ -15,18 +15,20 @@ let package = Package(
         .library(name: "NL RSIN", targets: ["NL RSIN"])
     ],
     dependencies: [
-        .package(url: "https://github.com/rule-codes/nl-publications", branch: "main")
+        .package(url: "https://github.com/rule-codes/finite", branch: "main"),
+        .package(url: "https://github.com/rule-codes/nl-publications", branch: "main"),
     ],
     targets: [
         .target(
             name: "NL RSIN",
             dependencies: [
-                .product(name: "NL", package: "nl-publications")
+                .product(name: "Finite", package: "finite"),
+                .product(name: "NL", package: "nl-publications"),
             ]
         ),
         .testTarget(
             name: "NL RSIN Tests",
-            dependencies: [.target(name: "NL RSIN")]
+            dependencies: [.target(name: "NL RSIN"), .product(name: "Finite", package: "finite")]
         ),
     ],
     swiftLanguageModes: [.v6]
